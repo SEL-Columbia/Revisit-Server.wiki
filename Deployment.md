@@ -16,7 +16,7 @@ Now you should have Capistrano and the Capistrano-NPM extension available. The N
 You'll need to have access for the box to which you'll be deploying. Access is granted via SSH, so in order to deploy your public key needs to be added to the list of authorized keys for the deployment user (in our case, the deployment user is 'web' on the staging box).
 
 ## General Structure
-Capistrano stores deployment-related files in the `config` in the root of the project. It breaks up deployment definitions into a main task file, `deploy.rb`, and individual configuration files for each environment. In our case, in `config/deploy` we have a `staging.rb` and a `production.rb`. At the time of this writing, only staging was in use.
+Capistrano stores deployment-related files in the `config` dir in the root of the project. It breaks up deployment definitions into a main task file, `deploy.rb`, and individual configuration files for each environment. In our case, in `config/deploy` we have a `staging.rb` and a `production.rb`. At the time of this writing, only staging was in use.
 
 ## Usage
 You can run Capistrano tasks at the command line in the following format:
