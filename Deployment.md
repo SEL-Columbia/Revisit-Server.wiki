@@ -31,6 +31,12 @@ So, once the code base you wish to deploy is committed and tested, you can deplo
 $ cap staging deploy
 ```
 
+If you wish to deploy from a specific branch, you should specify the branch name as an environment variable:
+
+```
+$ BRANCH=some-branch cap staging deploy
+```
+
 ## Starting and Stopping the server
 When the code is deployed, the server will automatically be restarted. You can manually restart the server from using the provided Capistrano tasks:
 
