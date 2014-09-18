@@ -13,4 +13,31 @@ $ gem install capistrano-npm
 Now you should have Capistrano and the Capistrano-NPM extension available. The NPM extension helps out by pulling in the node dependencies on the server during deployment.
 
 ## Configuring for Deployment
-Now that Capistrano is installed locally, you'll need to have proper server access for the box to which you'll be deploying. Access is granted via SSH.
+You'll need to have access for the box to which you'll be deploying. Access is granted via SSH, so in order to deploy your public key needs to be added to the list of authorized keys for the deployment user (in our case, the deployment user is 'web' on the staging box).
+
+## General Structure
+Capistrano stores deployment-related files in the `config` in the root of the project. It breaks up deployment definitions into a main task file, `deploy.rb`, and individual configuration files for each environment. In our case, in `config/deploy` we have a `staging.rb` and a `production.rb`. At the time of this writing, only staging was in use.
+
+## Usage
+You can run Capistrano tasks at the command line in the following format:
+
+```
+$ cap [environment] [task]
+```
+
+So, once the code base you wish to deploy is committed and tested, you can deploy to the desired environment:
+
+```
+$ cap staging deploy
+```
+
+## Starting and Stopping the server
+When the code is deployed, the server will automatically be restarted. You can manually restart the server from using the provided Capistrano tasks:
+
+```
+$ cap staging node:start
+
+$ cap staging node:stop
+
+$ cap staging node:restart
+```
