@@ -25,7 +25,7 @@ You can run Capistrano tasks at the command line in the following format:
 $ cap [environment] [task]
 ```
 
-So, once the code base you wish to deploy is committed and tested, you can deploy to the desired environment:
+Once the code base you wish to deploy is committed and tested, you can deploy to the desired environment using the `deploy` task:
 
 ```
 $ cap staging deploy
@@ -38,7 +38,7 @@ $ BRANCH=some-branch cap staging deploy
 ```
 
 ## Starting and Stopping the server
-When the code is deployed, the server will automatically be restarted. You can manually restart the server from using the provided Capistrano tasks:
+Whenever code is deployed, the server will automatically be restarted. You can manually start, stop, or restart the server from using the provided Capistrano tasks:
 
 ```
 $ cap staging node:start
