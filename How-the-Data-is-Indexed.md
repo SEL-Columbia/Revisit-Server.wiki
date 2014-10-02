@@ -5,8 +5,6 @@
   * { "name" : 1 }
 * **updatedAt**
   * { "updatedAt" : 1 }
-* **coordinates**
-  * { "coordinates" : "2dsphere" }
 * **properties.sector**
   * { "properties.sector" : 1 }
 * **properties.visits**
