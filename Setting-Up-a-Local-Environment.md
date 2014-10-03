@@ -40,7 +40,7 @@ $ node server.js
 
 Viola! You should now have the Revisit API running locally with test data. Try viewing some data in the browser:
 
-http://localhost:3000/api/v0/facilities.json
+[http://localhost:3000/api/v0/facilities.json]
 
 If you want to view the logs (via [bunyan](https://github.com/trentm/node-bunyan)) in a nicer format, you can pipe the output to bunyan and specify your desired log level:
 
