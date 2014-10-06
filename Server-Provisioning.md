@@ -1,0 +1,1 @@
+TODO - list server deps and setup procedure
