@@ -1,7 +1,7 @@
 There are several convenient Capistrano tasks included that aim to simplify setting up a new server and performing various actions remotely. In order to run these tasks, you'll need password-less ssh access to the server via a user with sudo powers.
 
 ### Setup a Local Environment
-The first step is to [set up your local environment](https://github.com/SEL-Columbia/Revisit-Server/wiki/Setting-Up-a-Local-Environment). Once you're set up, you should be able to perform the following tasks via Capistrano. The following tasks assume you have the correct configuration defined in your Capistrano environment files (in `/config/deploy/`).
+The first step is to [set up your local environment](https://github.com/SEL-Columbia/Revisit-Server/wiki/Setting-Up-a-Local-Environment). Once you're set up, you should be able to perform the following tasks via Capistrano. These tasks assume you have the correct configuration defined in your Capistrano environment files (in `/config/deploy/`).
 
 ### Provisioning a New Server
 To provision a new Ubuntu (or other debian?) box, you can run the setup:provision task.
