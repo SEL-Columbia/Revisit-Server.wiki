@@ -45,3 +45,4 @@ $ cap [environment] setup:upstart
 ### TODO
 - nginx configuration
 - enable mongo authentication
+- remove unnecessary files after deployment
