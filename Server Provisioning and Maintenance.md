@@ -42,6 +42,17 @@ Upstart is used to run the application as a daemon and ensures that the applicat
 $ cap [environment] setup:upstart
 ```
 
+### Starting and Stopping the Server
+Whenever code is deployed, the server will automatically be restarted. You can manually start, stop, or restart the server using the provided Capistrano tasks:
+
+```
+$ cap [environment] node:start
+
+$ cap [environment] node:stop
+
+$ cap [environment] node:restart
+```
+
 ### TODO
 - nginx configuration
 - enable mongo authentication
