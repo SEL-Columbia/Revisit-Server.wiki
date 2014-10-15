@@ -1,6 +1,12 @@
 ## Basic API
 The Revisit API adheres to the [FRED API specification](http://facilityregistry.org). Please refer to the FRED documentation for basic usage.
 
+### Authentication
+As per the FRED specification, the default authentication method Basic HTTP Authentication. At present, a username and password must be request from the Sustainable Engineering Lab in order to modify Revisit data. In the future, we plan to implement an API key system that will allow clients to interact fully with the REST API.
+
+### Rate Limiting
+In order to improve performance for all users, rate limiting is enforced on a per-IP basis. If designed properly, client applications should be able to use the Revisit API without exceeding these limits.
+
 ## Geo-Spatial Queries
 In addition to the FRED API methods, the Revisit API offers several geo-spatial querying options. This is useful in situations where you want to get a list of facilities within a certain distance of a specified coordinate pair, or find all of the facilities within a given region.
 
