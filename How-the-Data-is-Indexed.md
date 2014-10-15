@@ -12,4 +12,4 @@
 
 ## Compound Indexes
 * **coordinates, properties.sector**
-  * { "coordinates" : "2dsphere", "properties.sector" : 1 }
+  * { "coordinates" : "2d", "properties.sector" : 1 }
