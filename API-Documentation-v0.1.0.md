@@ -29,3 +29,23 @@ Get facilities within 1 miles of (12.1859,9.113):
 
 [http://revisit.global/api/v0/facilities/near.json?lat=12.185&lng=9.11&rad=1&units=mi](http://revisit.global/api/v0/facilities/near.json?lat=12.185&lng=9.11&rad=1&units=mi)
 
+--
+### /facilities/near/[facility ID].json
+
+#### Parameters
+
+`rad`: (required) radius in which to search, in kilometers
+
+`units`: (optional) units for the radius, can be either 'km' or 'mi'; defaults to 'km'
+
+
+#### Examples
+
+Get facilities within 1 kilometers of facility with ID 542dafb6dc9d8f000048f500:
+
+[http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=1](http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=1)
+
+Get facilities within 2 miles of facility with ID 542dafb6dc9d8f000048f500
+
+http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=2&units=mi](http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=2&units=mi)
+
