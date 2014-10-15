@@ -1,8 +1,10 @@
 ## Revisit API
 
-All API methods for v0.1.0 are available at the following root URL:
+All API methods for v0.1.0 use the following root URL http://revisit.global/api/v0/.
 
-http://revisit.global/api/v0/
+#### Example
+
+http://revisit.global/api/v0/facilities.json
 
 ## Basic API
 The Revisit API adheres to the FRED API specification. Please refer to the [FRED documentation](http://facilityregistry.org) for basic usage.
