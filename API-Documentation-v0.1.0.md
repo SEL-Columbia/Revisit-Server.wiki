@@ -1,5 +1,5 @@
 ## Basic API
-The Revisit API adheres to the [FRED API specification](http://facilityregistry.org). Please refer to the FRED documentation for basic usage.
+The Revisit API adheres to the FRED API specification. Please refer to the [FRED documentation](http://facilityregistry.org) for basic usage.
 
 ### Authentication
 As per the FRED specification, the default authentication method Basic HTTP Authentication. At present, a username and password must be request from the Sustainable Engineering Lab in order to modify Revisit data. In the future, we plan to implement an API key system that will allow clients to interact fully with the REST API.
