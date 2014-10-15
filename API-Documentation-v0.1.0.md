@@ -23,11 +23,11 @@ In addition to the FRED API methods, the Revisit API offers several geo-spatial 
 
 Get facilities within 4 kilometers of (7.3859,5.113):
 
-[http://revisit.global/api/v0/facilities/near.json?lat=7.3859&lng=5.113&rad=4](http://revisit.global/api/v0/facilities/near.json?lat=7.3859&lng=5.113&rad=4)
+http://revisit.global/api/v0/facilities/near.json?lat=7.3859&lng=5.113&rad=4
 
 Get facilities within 1 miles of (12.1859,9.113):
 
-[http://revisit.global/api/v0/facilities/near.json?lat=12.185&lng=9.11&rad=1&units=mi](http://revisit.global/api/v0/facilities/near.json?lat=12.185&lng=9.11&rad=1&units=mi)
+http://revisit.global/api/v0/facilities/near.json?lat=12.185&lng=9.11&rad=1&units=mi
 
 --
 ### /facilities/near/[facility ID].json
@@ -43,9 +43,9 @@ Get facilities within 1 miles of (12.1859,9.113):
 
 Get facilities within 1 kilometers of facility with ID 542dafb6dc9d8f000048f500:
 
-[http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=1](http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=1)
+http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=1
 
 Get facilities within 2 miles of facility with ID 542dafb6dc9d8f000048f500
 
-http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=2&units=mi](http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=2&units=mi)
+http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=2&units=mi
 
