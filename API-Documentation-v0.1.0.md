@@ -57,7 +57,7 @@ http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=2
 --
 ### /facilities/within.json
 
-The 'within' query returns all of the sites within a given bounding box, specified by the southwest and northeast corners of the desired region.
+Returns all of the sites within a given bounding box, specified by the southwest and northeast corners of the desired region.
 
 #### Parameters
 
