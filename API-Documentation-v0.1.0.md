@@ -2,11 +2,13 @@
 The Revisit API adheres to the [FRED API specification](http://facilityregistry.org). Please refer to the FRED documentation for basic usage.
 
 ## Geo-Spatial Queries
-In addition to the FRED API methods, the Revisit API offers several geo-spatial querying options. This is useful in situations where you want to get a list of facilities within a certain distance of a specified coordinate, or find all of the facilities within a given region.
+In addition to the FRED API methods, the Revisit API offers several geo-spatial querying options. This is useful in situations where you want to get a list of facilities within a certain distance of a specified coordinate pair, or find all of the facilities within a given region.
 
 
 --
 ### /facilities/near.json
+
+Returns all of the sites within a given radius of the specified coordinate pair.
 
 #### Parameters
 
@@ -32,6 +34,8 @@ http://revisit.global/api/v0/facilities/near.json?lat=12.185&lng=9.11&rad=1&unit
 --
 ### /facilities/near/[facility ID].json
 
+Returns all of the sites within a given radius of the specified facility ID.
+
 #### Parameters
 
 `rad`: (required) radius in which to search, in kilometers
@@ -49,3 +53,29 @@ Get facilities within 2 miles of facility with ID 542dafb6dc9d8f000048f500
 
 http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=2&units=mi
 
+
+--
+### /facilities/within.json
+
+The 'within' query returns all of the sites within a given bounding box, specified by the southwest and northeast corners of the desired region.
+
+#### Parameters
+
+`swlat`: (required) Southwest latitude value
+
+`swlng`: (required) Southwest longitude value
+
+`nelat`: (required) Northeast latitude value
+
+`nelng`: (required) Northwest longitude value
+
+
+#### Examples
+
+Get facilities within the bounding box [(7.3859,5.113),(7.4859,5.213)]:
+
+http://revisit.global/api/v0/facilities/within.json?swlat=7.3859&swlng=5.113&nelat=7.4859&nelng=5.213
+
+Get facilities within 2 miles of facility with ID 542dafb6dc9d8f000048f500
+
+http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=2&units=mi
