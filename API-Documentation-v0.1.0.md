@@ -25,7 +25,7 @@ Get facilities within 4 kilometers of (7.3859,5.113):
 
 [http://revisit.global/api/v0/facilities/near.json?lat=7.3859&lng=5.113&rad=4](http://revisit.global/api/v0/facilities/near.json?lat=7.3859&lng=5.113&rad=4)
 
-Get facilities within 5 miles of (12.1859,9.113):
+Get facilities within 1 miles of (12.1859,9.113):
 
-[http://revisit.global/api/v0/facilities/near.json?lat=12.1859&lng=9.113&rad=5&units=mi](http://revisit.global/api/v0/facilities/near.json?lat=12.1859&lng=9.113&rad=5&units=mi)
+[http://revisit.global/api/v0/facilities/near.json?lat=12.185&lng=9.11&rad=1&units=mi](http://revisit.global/api/v0/facilities/near.json?lat=12.185&lng=9.11&rad=1&units=mi)
 
