@@ -81,7 +81,3 @@ Returns all of the sites within a given bounding box, specified by the southwest
 Get facilities within the bounding box [(7.3859,5.113),(7.4859,5.213)]:
 
 http://revisit.global/api/v0/facilities/within.json?swlat=7.3859&swlng=5.113&nelat=7.4859&nelng=5.213
-
-Get facilities within 2 miles of facility with ID 542dafb6dc9d8f000048f500
-
-http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=2&units=mi
