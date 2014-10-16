@@ -71,21 +71,21 @@ http://revisit.global/api/v0/facilities/near/542dafb6dc9d8f000048f500.json?rad=2
 --
 ### /facilities/within.json
 
-Returns all of the sites within a given bounding box, specified by the southwest and northeast corners of the desired region.
+Returns all of the sites within a given bounding box, specified by the north/south latitudes and east/west longitudes of the desired region.
 
 #### Parameters
 
-`swlat`: (required) Southwest latitude value
+`nlat`: (required) Northeast latitude value
 
-`swlng`: (required) Southwest longitude value
+`elng`: (required) Northwest longitude value
 
-`nelat`: (required) Northeast latitude value
+`slat`: (required) Southwest latitude value
 
-`nelng`: (required) Northwest longitude value
+`wlng`: (required) Southwest longitude value
 
 
 #### Examples
 
 Get facilities within the bounding box [(7.3859,5.113),(7.4859,5.213)]:
 
-http://revisit.global/api/v0/facilities/within.json?swlat=7.3859&swlng=5.113&nelat=7.4859&nelng=5.213
+http://revisit.global/api/v0/facilities/within.json?nlat=7.4859&elng=5.213&slat=7.3859&wlng=5.113
