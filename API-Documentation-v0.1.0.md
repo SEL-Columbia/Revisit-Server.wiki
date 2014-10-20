@@ -75,13 +75,13 @@ Returns all of the sites within a given bounding box, specified by the north/sou
 
 #### Parameters
 
-`nlat`: (required) Northeast latitude value
+`nlat`: (required) North latitude value
 
-`elng`: (required) Northwest longitude value
+`elng`: (required) East longitude value
 
-`slat`: (required) Southwest latitude value
+`slat`: (required) South latitude value
 
-`wlng`: (required) Southwest longitude value
+`wlng`: (required) West longitude value
 
 
 #### Examples
