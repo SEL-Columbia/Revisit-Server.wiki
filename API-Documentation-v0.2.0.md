@@ -77,7 +77,7 @@ http://revisit.global/api/v0/facilities.json?within=7.4859,5.113,7.3859,5.213&se
 
 ## History and Rollback queries
 
-The Revisit API provides history for all facilities updated via the API. Specific facilities can be reverted, rolledback and viewed to see all changes done over time. These features can be accessed as additional query parameters to the facility site request.  
+The Revisit API provides history for all facilities updated via the API. Specific facilities can be viewed to see all changes done over time. This features can be accessed as additional query parameter to the facility site request.  
 
 Note: Facilities added outside the API or facilities added via the bulk upload endpoint will not have their original state recorded. I.e version 0 == first update or first query to history.
 
@@ -96,36 +96,6 @@ Get all updates to facility:
 
 http://revisit.global/api/v0/facilities/542dafb5dc9d8f000045e374.json?history
 
---
-### /facilities/uuid.json?rollback=versionNum
-
-Updates facility with the version specified by versionNum
-
-#### Parameters
-
-`rollback`: (required) a previous version number.
-
-#### Examples
-
-Rollback facility to original version:
-
-http://revisit.global/api/v0/facilities/542dafb5dc9d8f000045e374.json?rollback=0
-
---
-### /facilities/uuid.json?revert=versionNum
-
-Reverts facility to version specified by versionNum. History is lost for versions greater then versionNum.
-
-#### Parameters
-
-`revert`: (required) a previous version number.
-
-#### Examples
-
-Revert facility to first recorded update:
-
-http://revisit.global/api/v0/facilities/542dafb5dc9d8f000045e374.json?rollback=1
-
 ## Full Text Search
 All Revisit API endpoints that return a facilities json object allow for full text search.
 
@@ -134,7 +104,7 @@ All Revisit API endpoints that return a facilities json object allow for full te
 ### /facilities.json?within=nlat,wlng,slat,elng[&sector=type]&search=searchTerm
 
 #### Parameters
-`search`: (optional) Part of the name for facilities to return.
+`search`: (required) Part of the name for facilities to return.
 
 #### Examples
 Get facilities that contain Brooklyn in their name
