@@ -19,20 +19,20 @@ In order to improve performance for all users, rate limiting is enforced on a pe
 In order to better suit our application some parts of the FRED API were not matched identically. Most of the changes are added functionality such as geo-spatial queries and are detailed below with examples.
 
 ### Id and supplied id's for facilities.
-The FRED API states that facilities can be added with a custom id field, however what that id field is called is a bit ambiguous. The only id field we allow and enforce is the `uuid` field. Please note that all queries for a specific site happen on that field. Unlike the FRED API, the only 24 character hex fields are permitted when submitting custom ids. This is true for bulk uploads as well. If an _id/id is passed in for an upload of any kind, it will be ignored. Neither of those fields are returned when querying facilities.
+The FRED API states that facilities can be added with a custom id field, however what that id field is called is a bit ambiguous. The only id field we allow and enforce is the `uuid` field. Please note that all queries for a specific site happen on that field. Unlike the FRED API, only 24 character hex values are permitted when submitting custom ids. This is true for bulk uploads as well. If an _id/id is passed in for an upload of any kind, it will be ignored.
 
 ### Deletion
-The FRED API allows for facilities to be removed, this is true in the Revisit API as well, however instead of being removed from the database, the facility is marked as deleted and only shown when requested in any endpoint with the `showDeleted` query parameter. Only users with the admin role can delete and request to see deleted facilities.
+Revisit allows for facilities to be deleted, however instead of being removed, the facility is marked as deleted. The "deleted" facility will only be shown in responses when requested with the `showDeleted` query parameter. Any authorized user can delete a facility however only admin users can request to see deleted facilities.
 
 ### Pagination and additional fields in the facilities json object.
-When querying the Revisit endpoints you'll notice additional fields outside of the expected facilities array such as limit, offset and total. They are supplied for your convenience to help inform you of the available facilities in the database for that specific query. We have added a hard limit to the returned number of facilities, `limit=off` is equivalent to `limit=1000` in the Revisit API.
+When querying Revisit endpoints you'll notice additional fields outside of the expected facilities array such as limit, offset and total. They are supplied for your convenience to help inform you of the available facilities in the database for that specific query. We have also added a hard limit of a thousand to the returned number of facilities, i.e `limit=off` is equivalent to `limit=1000` in the Revisit API.
 
-In addition to the `limit` and `offset` options specified in the FRED API, Revisit allows for a paginated style for facilities json object returns. We provide `per_page` and `page` options which match `limit` and `offset` in functionality. The limit, offset, and total fields in the returned facilities object are replaced with page, per_page and total_entries when using the paginated style.
+In addition to the `limit` and `offset` options specified in the FRED API, Revisit allows for a paginated style for facilities json object responses. We provide `per_page` and `page` options which match `limit` and `offset` in functionality. The limit, offset, and total fields in the facilities json object response are replaced with page, per_page and total_entries when using the paginated style.
 
 ## Geo-Spatial Queries
-In addition to the FRED API methods, the Revisit API offers several geo-spatial querying options. This is useful in situations where you want to get a list of facilities within a certain distance of a specified coordinate pair, or find all of the facilities within a given region. 
+In addition to the FRED API methods, the Revisit API offers several geo-spatial querying options. This is useful in situations where you want to a list of facilities within a certain distance of a specified coordinate pair, or find all of the facilities within a given region. 
 
-Note: All query parameters available on the facilities endpoint (defined in the FRED specification) also work here. 
+Note: All query parameters available on the facilities endpoint (defined in the FRED specification) also work with geo-spatial query parameters. 
 
 --
 ### /facilities.json?near=lat,lng[&rad=num&units=mi]
@@ -44,7 +44,7 @@ rad defaults to 0, units defaults to km.
 
 `near`: (required) latitude and longitude coordinate
 
-`rad`: (optional) radius in which to search, in kilometers
+`rad`: (optional) radius in which to search, in kilometers, defaults to 0 so set it if you expect any results.
 
 `units`: (optional) units for the radius, can be either 'km' or 'mi'; defaults to 'km'
 
@@ -112,7 +112,7 @@ Get facilities that contain Brooklyn in their name
 http://revisit.global/api/v0/facilities.json?search=Brooklyn
 
 ## Bulk uploads
-The add facility endpoint allows for bulk uploads when specified. A JSON body containing a facilities json object similar the one returned is expected or a file must be posted containing a facilities json object. The endpoint returns a json object containing the number of facilities submitted, the number of facilities succesfully saved, and the number of facilities rejected due to colliding uuids, missing required fields and malformed format. Add the query parameter `debug` for a detailed error message for each failed facility.
+The add facility endpoint allows for bulk uploads when specified. A facilities json object similar to the one returned in the facilities.json endpoint is expected to posted in either a file or the request body. The endpoint responds with a json object containing the number of facilities submitted, the number of facilities successfully saved, and the number of facilities rejected due to colliding uuids, missing required fields and malformed format. Add the query parameter `debug` for a detailed error message for each failed facility.
 
 ### /facilities.json?bulk[&debug]
 
@@ -140,7 +140,7 @@ http://revisit.global/api/v0/facilities.json?bulk
 ]}
 ```
 
-Posting a facilities json object with two facilities with custom id's and the debug flag set.
+Posting a facilities json object with two facilities with custom id's and the debug flag set. The colliding uuids will not prevent the first facility to get uploaded, the errors field will describe the type of error when debug is set.
 
 http://revisit.global/api/v0/facilities.json?bulk&debug
 
