@@ -15,24 +15,24 @@ As per the FRED specification, the default authentication method Basic HTTP Auth
 ### Rate Limiting
 In order to improve performance for all users, rate limiting is enforced on a per-IP basis. If designed properly, client applications should be able to use the Revisit API without exceeding these limits.
 
-## Modifications to the FRED API.
-In order to better suit our application some parts of the FRED API were not matched identically. Most of the changes are added functionality such as geo-spatial queries and are detailed below with examples.
+## Modifications to the FRED API
+In order to better suit our application some parts of the FRED API were not matched identically. Most of the changes add functionality, such as geo-spatial queries, and are detailed below with examples.
 
-### Id and supplied id's for facilities.
-The FRED API states that facilities can be added with a custom id field, however what that id field is called is a bit ambiguous. The only id field we allow and enforce is the `uuid` field. Please note that all queries for a specific site happen on that field. Unlike the FRED API, only 24 character hex values are permitted when submitting custom ids. This is true for bulk uploads as well. If an _id/id is passed in for an upload of any kind, it will be ignored.
+### ID and supplied IDs for facilities
+The FRED API states that facilities can be added with a custom ID field, however what that ID field is called is a bit ambiguous. The only ID field we allow and enforce is the `uuid` field. Please note that all queries for a specific site happen on that field. Unlike the FRED API, only 24 character hex values are permitted when submitting custom ids. This is true for bulk uploads as well. If an _id/id is passed in for an upload of any kind, it will be ignored.
 
 ### Deletion
 Revisit allows for facilities to be deleted, however instead of being removed, the facility is marked as deleted. The "deleted" facility will only be shown in responses when requested with the `showDeleted` query parameter. Any authorized user can delete a facility however only admin users can request to see deleted facilities.
 
-### Pagination and additional fields in the facilities json object.
+### Pagination and additional fields in the facilities JSON object.
 When querying Revisit endpoints you'll notice additional fields outside of the expected facilities array such as limit, offset and total. They are supplied for your convenience to help inform you of the available facilities in the database for that specific query. We have also added a hard limit of a thousand to the returned number of facilities, i.e `limit=off` is equivalent to `limit=1000` in the Revisit API.
 
-In addition to the `limit` and `offset` options specified in the FRED API, Revisit allows for a paginated style for facilities json object responses. We provide `per_page` and `page` options which match `limit` and `offset` in functionality. The limit, offset, and total fields in the facilities json object response are replaced with page, per_page and total_entries when using the paginated style.
+In addition to the `limit` and `offset` options specified in the FRED API, Revisit allows a paginated style for facilities JSON object responses. We provide `per_page` and `page` options which are used in place of `limit` and `offset`. If the `page` query param is found in the request, the paginated style is used, and the limit, offset, and total fields in the facilities JSON object response are replaced with page, per_page and total_entries.
 
 ## Geo-Spatial Queries
 In addition to the FRED API methods, the Revisit API offers several geo-spatial querying options. This is useful in situations where you want to a list of facilities within a certain distance of a specified coordinate pair, or find all of the facilities within a given region. 
 
-Note: All query parameters available on the facilities endpoint (defined in the FRED specification) also work with geo-spatial query parameters. 
+**Note: All query parameters available on the facilities endpoint (defined in the FRED specification) also work with geo-spatial query parameters.**
 
 --
 ### /facilities.json?near=lat,lng[&rad=num&units=mi]
@@ -59,7 +59,7 @@ Get facilities within 1 miles of (12.1859,9.113):
 http://revisit.global/api/v0/facilities.json?near=12.185,9.11&rad=1&units=mi
 
 --
-### /facilities.json?within=nlat,wlng,slat,elng[&sector=type]
+### /facilities.json?within=nlat,wlng,slat,elng
 
 Returns all of the sites within a given bounding box, specified by the north/south latitudes and east/west longitudes of the desired region.
 
@@ -73,13 +73,13 @@ Returns all of the sites within a given bounding box, specified by the north/sou
 
 Get health facilities within the bounding box [(7.4859,5.113),(7.3859,5.213)]:
 
-http://revisit.global/api/v0/facilities.json?within=7.4859,5.113,7.3859,5.213&sector=health
+http://revisit.global/api/v0/facilities.json?within=7.4859,5.113,7.3859,5.213
 
 ## History and Rollback queries
 
-The Revisit API provides history for all facilities updated via the API. Specific facilities can be viewed to see all changes done over time. This features can be accessed as additional query parameter to the facility site request.  
+The Revisit API provides history for all facilities updated via the API. Specific facilities can be viewed to see all updates over time. This feature can be accessed via an additional query parameter to the site request.  
 
-Note: Facilities added outside the API or facilities added via the bulk upload endpoint will not have their original state recorded. I.e version 0 == first update or first query to history.
+Note: Facilities added outside the API or facilities added via the bulk upload endpoint will not have their original state recorded (i.e. version 0 == first update or first query to history).
 
 --
 ### /facilities/uuid.json?history
@@ -96,8 +96,8 @@ Get all updates to facility:
 
 http://revisit.global/api/v0/facilities/542dafb5dc9d8f000045e374.json?history
 
-## Full Text Search
-All Revisit API endpoints that return a facilities json object allow for full text search.
+## Text Search
+All Revisit API endpoints that return a facilities JSON object allow for text search on the name field.
 
 ### /facilities.json?search=searchTerm
 ### /facilities.json?near=lat,lng[&rad=num&units=mi]&search=searchTerm
@@ -111,8 +111,10 @@ Get facilities that contain Brooklyn in their name
 
 http://revisit.global/api/v0/facilities.json?search=Brooklyn
 
+**Note: This text search does _not_ match partial words, though it does perform word stemming. For example, searching "ru" would not return names that include the word "run", but searching for "running" would return names including the work "run".**
+
 ## Bulk uploads
-The add facility endpoint allows for bulk uploads when specified. A facilities json object similar to the one returned in the facilities.json endpoint is expected to posted in either a file or the request body. The endpoint responds with a json object containing the number of facilities submitted, the number of facilities successfully saved, and the number of facilities rejected due to colliding uuids, missing required fields and malformed format. Add the query parameter `debug` for a detailed error message for each failed facility.
+The add facility endpoint allows for bulk uploads when specified. A facilities JSON object similar to the one returned in the facilities.json endpoint is expected to posted in either a file or the request body. The endpoint responds with a JSON object containing the number of facilities submitted, the number of facilities successfully saved, and the number of facilities rejected due to colliding uuids, missing required fields, or malformed format. Add the query parameter `debug` for a detailed error message for each failed facility.
 
 ### /facilities.json?bulk[&debug]
 
@@ -122,13 +124,13 @@ The add facility endpoint allows for bulk uploads when specified. A facilities j
 `debug`: (optional)
 
 #### POST parameters
-`BODY`: (optional if file supplied) A facilities json object matching the facility object returned in the facilities.json GET endpoint. 
+`BODY`: (optional if file supplied) A facilities JSON object matching the facility object returned in the facilities.json GET endpoint. 
 
 `FILE`: (optional if body posted) A facilities json object matching the facility object returned in the facilities.json GET endpoint
 
 #### Examples
 
-Posting a facilities json object with two facilities.
+Posting a facilities JSON object with two facilities.
 
 http://revisit.global/api/v0/facilities.json?bulk
 
@@ -140,7 +142,7 @@ http://revisit.global/api/v0/facilities.json?bulk
 ]}
 ```
 
-Posting a facilities json object with two facilities with custom id's and the debug flag set. The colliding uuids will not prevent the first facility to get uploaded, the errors field will describe the type of error when debug is set.
+Posting a facilities JSON object with two facilities with custom ids and the debug flag set. The colliding uuids will not prevent the first facility to get uploaded, the errors field will describe the type of error when debug is set.
 
 http://revisit.global/api/v0/facilities.json?bulk&debug
 
