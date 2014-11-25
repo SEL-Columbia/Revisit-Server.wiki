@@ -22,7 +22,7 @@ In order to better suit our application some parts of the FRED API were not matc
 The FRED API states that facilities can be added with a custom ID field, however what that ID field is called is a bit ambiguous. The only ID field we allow and enforce is the `uuid` field. Please note that all queries for a specific site happen on that field. Unlike the FRED API, only 24 character hex values are permitted when submitting custom ids. This is true for bulk uploads as well. If an _id/id is passed in for an upload of any kind, it will be ignored.
 
 ### Deletion
-Revisit allows for facilities to be deleted, however instead of being removed, the facility is marked as deleted. The "deleted" facility will only be shown in responses when requested with the `showDeleted` query parameter. Any authorized user can delete a facility however only admin users can request to see deleted facilities.
+Revisit allows the deletion of facilities, however the underlying facility object is simply marked as deleted and is not destroyed. The "deleted" facility will only be shown in responses when requested with the `showDeleted` query parameter. Any authorized user can delete a facility however only admin users can request to see deleted facilities.
 
 ### Pagination and additional fields in the facilities JSON object.
 When querying Revisit endpoints you'll notice additional fields outside of the expected facilities array such as limit, offset and total. They are supplied for your convenience to help inform you of the available facilities in the database for that specific query. We have also added a hard limit of a thousand to the returned number of facilities, i.e `limit=off` is equivalent to `limit=1000` in the Revisit API.
