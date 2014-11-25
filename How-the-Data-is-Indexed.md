@@ -13,3 +13,7 @@
 ## Compound Indexes
 * **coordinates, properties.sector**
   * { "coordinates" : "2d", "properties.sector" : 1 }
+
+## Text Indexes
+* **name**
+  * { "name" : "text" }
