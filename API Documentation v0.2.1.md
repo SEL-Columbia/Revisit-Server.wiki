@@ -1,6 +1,6 @@
 ## Revisit API
 
-All API methods for v0.2.0 use the following root URL http://revisit.global/api/v0/. 
+All API methods for v0.2.1 use the following root URL http://revisit.global/api/v0/. 
 
 #### Example
 
