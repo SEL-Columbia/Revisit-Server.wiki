@@ -142,7 +142,7 @@ http://revisit.global/api/v0/facilities.json?bulk
 ]}
 ```
 
-Posting a facilities JSON object with two facilities with custom ids and the debug flag set. The colliding uuids will not prevent the first facility to get uploaded, the errors field will describe the type of error when debug is set.
+Posting a facilities JSON object with two facilities with custom uuids and the debug flag set. The colliding uuids will allow the first facility to be created, but will generate an error for the second. The `errors` field in the response will describe the type of error when debug is set.
 
 http://revisit.global/api/v0/facilities.json?bulk&debug
 
