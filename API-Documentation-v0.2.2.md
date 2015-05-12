@@ -94,7 +94,7 @@ Returns all versions of the specified facility.
 
 Get all updates to facility:
 
-http://revisit.global/api/v0/facilities/542dafb5dc9d8f000045e374.json?history
+http://revisit.global/api/v0/facilities/5480d81d2ecfcf6908432694.json?history
 
 ## Text Search
 All Revisit API endpoints that return a facilities JSON object allow for text search on the name field.
