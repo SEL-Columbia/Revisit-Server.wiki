@@ -82,7 +82,7 @@ The Revisit API provides history for all facilities updated via the API. Specifi
 Note: Facilities added outside the API or facilities added via the bulk upload endpoint will not have their original state recorded (i.e. version 0 == first update or first query to history).
 
 --
-### /facilities/uuid.json?history
+### /facilities/{uuid}.json?history
 
 Returns all versions of the specified facility.
 
