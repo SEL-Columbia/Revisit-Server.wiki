@@ -77,14 +77,14 @@ http://revisit.global/api/v0/facilities.json?within=7.4859,5.113,7.3859,5.213
 
 ## Server-side Compression
 
-In order to facilitate usage of the Revisit service on offline mobile devices, we've implemented a [quadtree](https://en.wikipedia.org/wiki/Quadtree) index combined with [LZ compression](http://pieroxy.net/blog/pages/lz-string/index.html) which greatly reduces the size of the data while maintaining the ability to search it geographically.
+In order to facilitate usage of the Revisit service on offline mobile devices, we've implemented a [quadtree](https://en.wikipedia.org/wiki/Quadtree) index combined with [LZ compression](http://pieroxy.net/blog/pages/lz-string/index.html) which greatly reduces the size of the data while maintaining the ability to search it geographically. This way, a client application that uses data from the Revisit API can fetch and store facilities from a large geographic region with a minimal storage footprint.
 
 --
 ### /facilities.json?within=nlat,wlng,slat,elng&compressed
 
 Returns all of the sites within a given bounding box, specified by the north/south latitudes and east/west longitudes of the desired region, in a compressed quadtree structure.
 
-All nodes of the quadtree from the root down to the leaf nodes, which contain the data, at included in the result.
+All nodes of the quadtree from the root down to the leaf nodes, which contain the data, are included in the result.
 
 #### Parameters
 
