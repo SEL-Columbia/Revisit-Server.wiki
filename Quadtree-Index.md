@@ -12,6 +12,7 @@ The goal is to compress facility data in such a way that it remains searchable. 
 
 # Solution
 
+```
 -----------------------------------
 ||| |   |       |                 |
 |---|   |       |                 |
@@ -27,6 +28,7 @@ The goal is to compress facility data in such a way that it remains searchable. 
 |               |                 |
 |               |                 |
 |----------------------------------
+```
 
 Our solution is to create a quadtree structure with leaf nodes containing data for its bounding region. Each node represents a rectangular area. If the number of facilities in this area exceeds a specified threshold, the area is subdivided into four quadrants, and four new children nodes are created. This process is repeated recursively until leaf nodes with facility counts below the threshold are reached. The facilities within the leaf nodes are compressed and stored in this leaf node. This tree now contains all the same facility data originally represented in Revisit, chunked up spatially, along with extra metadata allowing us to search for a specific region in time proportional to the height of tree. With this tree we 
 can answer the queries stated above using only a portion of the compressed data.
