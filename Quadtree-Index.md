@@ -4,7 +4,7 @@ Collecting data in remote areas requires mobile applications that work without i
 
 [Revisit](http://revisit.global) is our central facility repository application. Using its API, we aim to streamline facility-related data collection by letting enumerators select from a list of nearby facilities rather than requiring them to manually enter facility data. This reduces errors and greatly simplifies longitudinal data analysis. 
 
-However, facility data can grow quiet large, and mobile devices — specifically, mobile browsers — have limited memory resources. In order to conduct a survey across a large geographic area, say the size of a state or country, facility data needs to be compressed. On its face, this is not a problem; the trick is that in order to be useful, the compressed data must still allow for geospatial searches.
+However, facility data can grow quite large, and mobile devices — specifically, mobile browsers — have limited memory resources. In order to conduct a survey across a large geographic area, say the size of a state or country, facility data needs to be compressed. On its face, this is not a problem; the trick is that in order to be useful, the compressed data must still allow for geospatial searches.
 
 # Goal
 
