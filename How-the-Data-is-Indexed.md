@@ -17,3 +17,6 @@
 ## Text Indexes
 * **name**
   * { "name" : "text" }
+
+## Quadtree Index
+The quadtree index is a special 'index' that lives in a separate mongo collection. It is NOT a standard mongo index. For more info see the [Quadtree Index](https://github.com/SEL-Columbia/Revisit-Server/wiki/Quadtree-Index) page.
