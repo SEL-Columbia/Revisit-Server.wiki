@@ -47,3 +47,6 @@ $ cap staging node:stop
 
 $ cap staging node:restart
 ```
+
+## Building (or re-building) the quadtree index
+The quadtree index is stored in a separate mongo collection, appropriately named 'facilities_quadtree'. Rebuilding the index should not normally be necessary, but in case the need does arise it can be accomplished via the `setup:db:build_index` task. This task runs a script present on the server which forces a rebuild of the quadtree index collection. Be aware that the process can take quite a while, and will cause the Revisit app to become unresponsive while it is rebuilding.
